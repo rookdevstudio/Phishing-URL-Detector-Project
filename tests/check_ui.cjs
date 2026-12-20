@@ -29,7 +29,7 @@ child.stdout.once("data",async buf=>{
       if (ms >= 60000) handle.unref();
       return handle;
     };
-    global.LinkLensTools = require("../web/tools.js");
+    global.PhishingUrlDetectorProjectTools = require("../web/tools.js");
     require("../web/app.js");
     const wait = ms=>new Promise(resolve=>setTimeout(resolve,ms));
     for (let i=0;i<100 && (!find("#analysis").innerHTML || !find("#report-body").innerHTML);i++) await wait(30);
