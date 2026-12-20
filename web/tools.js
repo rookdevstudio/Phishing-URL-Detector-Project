@@ -1,6 +1,6 @@
 "use strict";
 // Shared between the browser and the dependency-free Node regression tests.
-const LinkLensTools = (() => {
+const PhishingUrlDetectorProjectTools = (() => {
   const mirror = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt";
   async function sync(request = fetch) {
     const ctl = new AbortController();
@@ -37,4 +37,4 @@ const LinkLensTools = (() => {
   }
   return {sync,extract};
 })();
-if(typeof module!=="undefined")module.exports=LinkLensTools;
+if(typeof module!=="undefined")module.exports=PhishingUrlDetectorProjectTools;

@@ -121,7 +121,7 @@ th,td{padding:5px;font-size:11px;min-width:0}
 #feed-panel .line{margin:12px 0;justify-content:space-between}
 .tamil{font-size:13px!important;line-height:1.65}
 @media(max-width:550px){.local{font-size:12px}.tools{gap:5px}.tools button,.tools .tag{font-size:11px;padding:5px 7px}}
-@media print{.hero,#feed-panel,#notice,#single details,#batch-form{display:none!important}#single .grid{display:block}#single .card{margin-bottom:16px}#single:before{content:"LinkLens  /  URL risk assessment";font-size:20px;font-weight:700}}
+@media print{.hero,#feed-panel,#notice,#single details,#batch-form{display:none!important}#single .grid{display:block}#single .card{margin-bottom:16px}}
 
 .logo b{font-size:11px;color:#5e37c9;background:#eae6ff;padding:2px 6px;border-radius:6px;letter-spacing:0;margin:4px 0 0 9px}
 .message-box{margin-bottom:16px;background:linear-gradient(115deg,#e9efff,#f5edff);border-color:#e3defc}
@@ -134,7 +134,7 @@ select{border:1px solid #cbdce2;color:var(--ink);background:white;border-radius:
 @media(max-width:550px){.logo b{margin-left:5px}.message-box button{padding:9px 10px}#feed-toggle{font-size:11px}}
 @media print{.message-box,.filters{display:none!important}}
 
-/* LinkLens V1 visual theme */
+/* Phishing-URL-Detector-Project V1 visual theme */
 @media screen {
 body{background:radial-gradient(ellipse at 12% 0,#e7edff,transparent 43%),radial-gradient(ellipse at 100% 15%,#ede7ff,transparent 44%),#f5f7ff;min-height:100vh}
 header{box-shadow:0 3px 20px #2f387407}
@@ -221,3 +221,30 @@ summary{font-size:13px}
 .examples b{display:none}.risk{flex-wrap:wrap}nav button{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+ /* Keep the complete project name visible on narrower screens. */
+.logo{font-size:18px;letter-spacing:-.5px;line-height:1.25;min-width:0}
+.logo img,.logo b,.local{flex-shrink:0}
+.logo .project-name{color:var(--ink);overflow-wrap:anywhere}
+.logo .project-name em{color:var(--green);font-style:normal}
+@media screen and (max-width:1070px){
+  .bar{height:auto;flex-wrap:wrap;padding-top:12px;row-gap:6px}
+  nav{order:3;width:100%;height:52px;justify-content:center}
+  .logo{max-width:calc(100% - 165px)}
+}
+@media screen and (max-width:550px){
+  .logo{font-size:15px;max-width:calc(100% - 112px);letter-spacing:-.3px}
+  .logo img{margin-right:6px;width:25px}
+  .logo b{font-size:10px;padding:2px 4px}
+  .local{padding:8px;gap:5px}
+  nav{justify-content:space-between}
+  nav button{padding:0 2px}
+}
+@media screen and (max-width:375px){
+  .logo{font-size:13px;max-width:calc(100% - 100px)}
+  .logo img{display:none}
+}
+@media print{
+  #single:before{content:"Phishing-URL-Detector-Project  /  URL risk assessment";font-size:17px}
+  #metrics:before{content:"Phishing-URL-Detector-Project";font-size:17px;font-weight:700}
+}

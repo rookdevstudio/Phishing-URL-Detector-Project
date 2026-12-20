@@ -134,7 +134,7 @@ $("#message-example").onclick = ()=>{message.value="Your account needs attention
 $("#clear-message").onclick = ()=>{message.value="";notice();};
 $("#extract").onclick = ()=>{
   try {
-    const urls = LinkLensTools.extract(message.value);
+    const urls = PhishingUrlDetectorProjectTools.extract(message.value);
     if(!urls.length) return notice("No explicit web links found. Try https:// or www. addresses.");
     const combined = [...new Set([...area.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),...urls])];
     if(combined.length>100) return notice("The combined list exceeds 100 links. Shorten the list first.");
@@ -196,7 +196,7 @@ $("#batch-form").onsubmit = async e=>{
       $("#summary").textContent = visible.length+" of "+rows.length+" results";
       $("#rows .table").innerHTML = visible.length ? table(head,visible) : "No results in this category.";
       $("#export").disabled = !visible.length;
-      $("#export").onclick = ()=>download("linklens-v1-batch",[head,...visible]);
+      $("#export").onclick = ()=>download("Phishing-URL-Detector-Project-V1-batch",[head,...visible]);
     };
     selector.onchange=render;
     render();
@@ -238,7 +238,7 @@ function report(r) {
     ${table(["Actual class",...outcomes],auditRows)}
     <p>Review requests are separate from phishing detections. A lower-risk result can still be a phishing link. The downloaded list was excluded from this replay.</p></article>`);
   }
-  $("#metrics-export").onclick = ()=>download("linklens-evaluation",[["Stage",...head],...scores.map(v=>["Validation",...v]),["Test",...row(r.name,m)]]);
+  $("#metrics-export").onclick = ()=>download("Phishing-URL-Detector-Project-V1-evaluation",[["Stage",...head],...scores.map(v=>["Validation",...v]),["Test",...row(r.name,m)]]);
 }
 $("#print").onclick = ()=>window.print();
 api("/report").then(report).catch(()=>notice("Cannot read the report. Restart the local app."));
@@ -265,7 +265,7 @@ async function feedStatus(manual=false) {
     if (!f.offline && !f.refreshing && f.message.startsWith("Primary update failed") && Date.now()>=nextMirror) {
       nextMirror=Date.now()+15*60000;
       setFeed("Trying mirror","Checking the GitHub mirror. Scanning is available.");
-      try {f=await LinkLensTools.sync();}
+      try {f=await PhishingUrlDetectorProjectTools.sync();}
       catch {f.message="Both updates failed. Using available local checks.";}
     }
     if(batchStamp!==null && f.updated!==batchStamp)
