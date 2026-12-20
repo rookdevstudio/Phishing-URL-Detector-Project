@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkLens V1 · Phishing URL Detector</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/styles.css">
+<script defer src="/tools.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 7l3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="report" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-4m5 4V5m5 10V8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></symbol>
+</svg>
+<header><div class="width bar">
+<div class="logo"><img src="/logo.svg" alt="">Link<span>Lens</span><b>V1</b></div>
+<nav aria-label="Workspace">
+<button data-page="single" aria-current="page"><svg><use href="#search"/></svg>URL scanner</button>
+<button data-page="batch"><svg><use href="#stack"/></svg>Batch scan</button>
+<button data-page="metrics"><svg><use href="#report"/></svg>Model report</button>
+</nav>
+<button class="local" id="feed-toggle" aria-controls="feed-panel" aria-expanded="false"><i></i><span id="feed-label">Threat list</span> ▾</button>
+</div></header>
+<main class="width">
+<aside class="card" id="feed-panel" hidden>
+<h3>Threat list · HaGeZi TIF Mini</h3>
+<p>LinkLens downloads a domain list from jsDelivr. If that fails, the browser tries the publisher’s GitHub mirror. Pasted links stay local. A missing entry cannot prove a link is safe.</p>
+<div class="line"><span id="feed-info" role="status"></span><button id="refresh">Update list</button></div>
+<small id="feed-detail">Run START_OFFLINE.bat to disable downloads. Lists expire seven days after publication.</small>
+</aside>
+<p id="notice" hidden role="alert"></p>
+<section id="single">
+<div class="hero">
+<div class="eyebrow"><svg><use href="#pulse"/></svg>AI-powered link analysis</div>
+<h1>Phishing <span>URL scanner</span></h1>
+<p>Check a link before you click. The scanner never opens the website.</p>
+<form id="scanner">
+<label class="input"><svg><use href="#link"/></svg><input id="url" name="url" aria-label="Website address" placeholder="Paste a URL or domain" maxlength="4096" required autocomplete="off" spellcheck="false"></label>
+<button class="primary"><svg><use href="#search"/></svg>Analyze URL</button>
+</form>
+<div class="examples">Try an example <button data-example="0"><b></b>Standard URL</button><button data-example="1"><b></b>Hidden host</button><button data-example="2"><b></b>Plain HTTP</button></div>
+</div>
+<div class="line"><h2 id="result-title">Example analysis</h2><div class="tools"><span class="tag dataset"></span><button id="save-scan" hidden><svg><use href="#download"/></svg>Print / PDF</button></div></div>
+<div id="analysis" aria-live="polite"></div>
+</section>
+<section id="batch" hidden>
+<h1><span>Batch</span> scan</h1><p>Check up to 100 links. Import a CSV, paste a list or extract links from a message.</p>
+<div class="card message-box">
+<div class="line"><h3>Links in a message</h3><button id="message-toggle" aria-expanded="false" aria-controls="message-content">Paste message</button></div>
+<div id="message-content" hidden>
+<p>Paste an email, SMS or WhatsApp message. Only HTTP, HTTPS and www links are extracted. The rest of the message stays in this tab.</p>
+<textarea id="message" maxlength="60000" rows="5" aria-label="Message text" placeholder="Paste your message here…" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions"><button id="message-example">Try example</button><button id="clear-message">Clear</button><button id="extract" class="primary">Extract links</button></div>
+</div></div>
+<form id="batch-form" class="card">
+<label for="batch-urls">URLs to scan</label><span id="batch-count"></span>
+<textarea id="batch-urls" rows="6" required aria-label="URLs to scan" placeholder="https://www.example.org/&#10;http://example.org/help" spellcheck="false"></textarea>
+<div class="actions"><label class="file">Import CSV<input type="file" accept=".csv,text/csv" id="file"></label><button type="button" id="samples">Load examples</button>
+<button class="primary">Analyze batch</button></div>
+</form>
+<div class="line"><h2 id="summary">Batch results</h2><span class="tag dataset"></span></div>
+<div class="filters" id="batch-controls" hidden>
+<label for="filter">Show</label><select id="filter"><option>All results</option><option>Threat listed</option><option>Likely phishing</option><option>Review advised</option><option>Lower risk</option><option>Invalid</option></select>
+<span id="batch-freshness"></span></div>
+<div id="rows" aria-live="polite"></div>
+</section>
+<section id="metrics" hidden>
+<div class="line"><h1><span>Model</span> report</h1><button id="print"><svg><use href="#download"/></svg>Print / PDF</button></div>
+<div id="report-body"></div>
+</section>
+<footer><span id="model"></span><span>No scan history saved · LinkLens V1</span></footer>
+</main>
+</body></html>
