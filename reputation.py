@@ -1,4 +1,4 @@
-"""Fetch one fixed, public threat feed. The checked address never leaves LinkLens."""
+"""Fetch one fixed, public threat feed. The checked address never leaves Phishing-URL-Detector-Project."""
 import ipaddress
 from email.utils import parsedate_to_datetime
 import re
@@ -25,7 +25,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch():
-    request = urllib.request.Request(FEED, headers={"User-Agent": "LinkLens/1.0"})
+    request = urllib.request.Request(FEED, headers={"User-Agent": "Phishing-URL-Detector-Project/1.0"})
     with urllib.request.build_opener(NoRedirect()).open(request, timeout=10) as r:
         if r.status != 200 or r.geturl() != FEED:
             raise ValueError("Unexpected feed response")

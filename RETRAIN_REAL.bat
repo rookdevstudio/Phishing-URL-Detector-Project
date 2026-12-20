@@ -10,6 +10,6 @@ if errorlevel 1 (
 if errorlevel 1 (
   echo Check the dataset and the message above.
 ) else (
-  echo Training verified. Restart LinkLens to load the new model.
+  echo Training verified. Restart Phishing-URL-Detector-Project to load the new model.
 )
 pause

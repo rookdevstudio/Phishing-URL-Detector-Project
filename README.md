@@ -1,8 +1,10 @@
-# LinkLens V1 | Phishing URL risk assessment
+# Phishing-URL-Detector-Project
+
+**V1** · [GitHub](https://github.com/rookdevstudio/Phishing-URL-Detector-Project)
 
 Paste a link before opening it to inspect the destination host and see warning signs. This project does not open the destination, follow redirects, check certificates, read emails automatically or block sites. It gives a second opinion. A lower-risk result can be wrong.
 
-[Tamil guide](START_TAMIL.txt) · [Evaluation report](LinkLens_V1_Report.pdf) · [Test data for the demo](data/demo_batch.csv)
+[Tamil guide](START_TAMIL.txt) · [Evaluation report](Phishing-URL-Detector-Project_V1_Report.pdf) · [Test data for the demo](data/demo_batch.csv)
 
 **Windows quick start** — Download the repository using **Code → Download ZIP**, extract it and double-click **START.bat**.
 
@@ -45,7 +47,7 @@ The model uses 21 normalized hostname features. It removes the scheme, leading w
 
 ## Experiment and limitations
 
-Source: Prasad, A. & Chandra, S. (2024), [PhiUSIIL Phishing URL (Website)](https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Associated paper](https://doi.org/10.1016/j.cose.2023.103545). Changes include URL and label selection, deduplication, normalization and feature extraction. The source has numeric 0 for phishing and 1 for legitimate. LinkLens maps phishing to the positive class.
+Source: Prasad, A. & Chandra, S. (2024), [PhiUSIIL Phishing URL (Website)](https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Associated paper](https://doi.org/10.1016/j.cose.2023.103545). Changes include URL and label selection, deduplication, normalization and feature extraction. The source has numeric 0 for phishing and 1 for legitimate. Phishing-URL-Detector-Project maps phishing to the positive class.
 
 All 134,850 legitimate records used HTTPS and a www prefix with no non-root path or query. A whole-URL model could learn those collection conventions. The UCI model therefore uses a separate hostname profile. The synthetic baseline and real evaluation are not directly comparable.
 

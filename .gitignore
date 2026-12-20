@@ -14,5 +14,4 @@ results/advanced/
 .env.*
 *.tmp
 *.cache
-LinkLens_V2*.pdf
-LinkLens_Project_Review.pdf
+V1_GitHub/

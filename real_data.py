@@ -1,4 +1,4 @@
-"""Get the original CSV or reuse a local UCI ZIP, then retrain or audit LinkLens."""
+"""Get the original CSV or reuse a local UCI ZIP, then retrain or audit Phishing-URL-Detector-Project."""
 import argparse
 from collections import Counter
 import hashlib

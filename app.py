@@ -172,7 +172,7 @@ def main():
         sys.exit(f"Cannot load model: {exc}. Restore the bundled model or retrain it.")
     with create_server(bundle, args.port, args.offline) as server:
         address = f"http://127.0.0.1:{server.server_port}"
-        print(f"LinkLens is running at {address}\nPress Ctrl+C to stop.", flush=True)
+        print(f"Phishing-URL-Detector-Project is running at {address}\nPress Ctrl+C to stop.", flush=True)
         if not args.no_browser:
             webbrowser.open(address)
         try:

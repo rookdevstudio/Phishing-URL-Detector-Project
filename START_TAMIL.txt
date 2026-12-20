@@ -1,4 +1,4 @@
-LinkLens V1 – Phishing link detector
+Phishing-URL-Detector-Project V1 – Phishing link detector
 
 என்ன பயன்?
 
