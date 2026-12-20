@@ -1,0 +1,42 @@
+LinkLens V1 – Phishing link detector
+
+என்ன பயன்?
+
+WhatsApp, SMS அல்லது email-ல் scholarship, delivery, bank KYC போன்ற தகவல்களுடன் ஒரு link வந்தால், அதைத் திறப்பதற்கு முன் copy செய்து இந்த app-ல் paste பண்ணலாம். Link எங்கே செல்கிறது என்று URL-ல் உள்ள host-ஐக் காட்டும். அந்தப் பக்கத்தை இது திறக்காது. Redirect முடிவில் செல்லும் இடத்தையும் பார்க்காது.
+
+எப்படி இயக்குவது?
+
+1. ZIP-ஐ Extract All பண்ணுங்க.
+2. Python 3.10 அல்லது அதற்கு மேலே தேவை. Install செய்யும்போது Add Python to PATH தேர்வு செய்யவும்.
+3. START.bat double-click செய்தால் browser-ல் app திறக்கும். Model ஏற்கெனவே train ஆகிவிட்டது.
+4. Website address paste செய்து Analyze URL அழுத்தவும்.
+5. நிறுத்துவதற்கு terminal-ல் Ctrl+C அழுத்தவும்.
+
+Internet இருந்தால் START.bat மூலம் threat list background-ல் update ஆகும். வலது மேல் menu-வில் List ready, Cached list அல்லது Local only என்று காட்டும். Internet இல்லாவிட்டாலும் model மற்றும் URL rules வேலை செய்யும். Internet பயன்படுத்தவே வேண்டாம் என்றால் START_OFFLINE.bat திறக்கவும்.
+
+Result அர்த்தம்
+
+Threat listed – அந்த host அல்லது அதன் parent domain ஆபத்துப் பட்டியலில் உள்ளது.
+Likely phishing – மாடல் அதிக ஆபத்து எனக் கணித்துள்ளது.
+Review advised – நம்பகமான வழியில் மீண்டும் சரிபார்க்கவும்.
+Lower risk – குறைவான அறிகுறிகள். இது பாதுகாப்பு உத்தரவாதம் இல்லை.
+
+சந்தேகமான link-ல் OTP, password, bank details கொடுக்க வேண்டாம். தனிப்பட்ட login link-களை demo-க்கு பயன்படுத்த வேண்டாம்.
+
+College demo
+
+Standard URL, Hidden host, Plain HTTP மூன்றையும் ஒவ்வொன்றாகக் காட்டுங்க.
+Why this score? திறந்தால் Decision Tree எப்படி கணித்தது என்று காட்டும்.
+Batch scan → Paste message → Try example → Extract links மூலம் message-ல் உள்ள links-ஐத் தனியாக எடுக்கலாம். Analyze batch அழுத்தி, Filter மூலம் தேவையான முடிவுகளை மட்டும் export செய்யலாம்.
+முதல் update தோல்வியடைந்தால் browser மூலம் GitHub mirror-ல் இருந்து list பெற முயற்சிக்கும்.
+Batch scan-ல் data/demo_batch.csv தேர்வு செய்து Analyze batch அழுத்தவும்.
+Model report-ல் real test results பார்க்கலாம்.
+
+UCI dataset-ல் 2,35,795 rows. Cleaning முடிந்து 2,35,366 rows பயன்படுத்தப்பட்டன.
+Test எண்ணிக்கை 47,073. Model accuracy 83.40%. Phishing recall 65.78%.
+20,103 phishing links-ல் 13,223 கண்டுபிடிக்கப்பட்டன. 5,779 links-க்கு Review advised வந்தது. 1,101 links தவறாக Lower risk எனக் காட்டப்பட்டன.
+Review வந்த அனைத்தும் phishing என்று சொல்லக்கூடாது.
+
+மீண்டும் training தேவைப்பட்டால் மட்டும் RETRAIN_REAL.bat பயன்படுத்துங்கள்.
+புதிய laptop-ல் internet அல்லது original UCI dataset தேவைப்படும்.
+மீண்டும் training முடிந்ததும் app restart செய்யவும்.
