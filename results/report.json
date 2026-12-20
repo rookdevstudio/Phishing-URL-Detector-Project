@@ -1,0 +1,107 @@
+{
+  "name": "Decision Tree",
+  "dataset": "PhiUSIIL_Phishing_URL_Dataset.csv",
+  "synthetic": false,
+  "seed": 42,
+  "numeric_phishing_label": 0,
+  "audit": {
+    "total": 235795,
+    "invalid": 4,
+    "unknown": 0,
+    "duplicates": 425,
+    "conflicts": 0,
+    "sampled_out": 0,
+    "used": 235366,
+    "phishing": 100516,
+    "hosts": 219093
+  },
+  "splits": {
+    "train": {
+      "rows": 141220,
+      "phishing": 60310,
+      "hosts": 131455
+    },
+    "validation": {
+      "rows": 47073,
+      "phishing": 20103,
+      "hosts": 43819
+    },
+    "test": {
+      "rows": 47073,
+      "phishing": 20103,
+      "hosts": 43819
+    }
+  },
+  "comparison": [
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.8382299832175557,
+      "precision": 0.9296724470134875,
+      "recall": 0.672038999154355,
+      "f1": 0.7801357008806121,
+      "roc_auc": 0.8498326951387599
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.832303018715612,
+      "precision": 0.9427721766881845,
+      "recall": 0.6465701636571656,
+      "f1": 0.7670699321333727,
+      "roc_auc": 0.8627230801417195
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.8111019055509527,
+      "precision": 0.8692444502997168,
+      "recall": 0.6564194398845944,
+      "f1": 0.7479877564901939,
+      "roc_auc": 0.8437155932819174
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.8340237503452085,
+    "precision": 0.9340915512856739,
+    "recall": 0.6577625230065164,
+    "f1": 0.7719431390291602,
+    "roc_auc": 0.8562789887548167
+  },
+  "matrix": [
+    [
+      26037,
+      933
+    ],
+    [
+      6880,
+      13223
+    ]
+  ],
+  "feature_names": [
+    "normalized_host_length",
+    "longest_label",
+    "base_label_length",
+    "label_count",
+    "hyphens",
+    "digits_in_stem",
+    "digit_ratio",
+    "longest_digit_run",
+    "unique_fraction",
+    "vowel_ratio",
+    "longest_consonant_run",
+    "longest_repetition",
+    "letter_digit_transitions",
+    "domain_ending_length",
+    "ending_on_watchlist",
+    "common_ending",
+    "sensitive_words_in_host",
+    "internationalized",
+    "ip_address",
+    "stem_entropy",
+    "base_entropy"
+  ],
+  "backend": "portable",
+  "profile": "normalized-host-v1",
+  "source_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "source": "UCI PhiUSIIL",
+  "max_rows": null,
+  "test_size": 0.2
+}

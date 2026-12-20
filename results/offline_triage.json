@@ -1,0 +1,29 @@
+{
+  "dataset": "PhiUSIIL_Phishing_URL_Dataset.csv",
+  "seed": 42,
+  "host_overlap": 0,
+  "model_matrix": [
+    [
+      26037,
+      933
+    ],
+    [
+      6880,
+      13223
+    ]
+  ],
+  "offline_triage": {
+    "legitimate": {
+      "Lower risk": 23055,
+      "Likely phishing": 933,
+      "Review advised": 2982
+    },
+    "phishing": {
+      "Likely phishing": 13223,
+      "Review advised": 5779,
+      "Lower risk": 1101
+    }
+  },
+  "test_size": 47073,
+  "threat_list": false
+}
